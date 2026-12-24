@@ -121,3 +121,5 @@ body::after{inset:-20%;background:radial-gradient(circle at 22% 28%,#D4AF3726,tr
 @keyframes aurora{to{transform:translate(6%,-5%) scale(1.1)}}
 body:not(.three)::after{animation:none}
 @media(prefers-reduced-motion:reduce){body::after{animation:none}}
+#panel textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+#panel select{max-width:100%}
