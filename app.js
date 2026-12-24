@@ -222,8 +222,8 @@ card.append(cov,make('b',tr(n)));cover(n,cov);
 const local=make('div'),pick=make('input'),read=make('button',u('read'));
 local.className='row';pick.type='file';pick.accept='application/pdf,.pdf';pick.setAttribute('aria-label',n+' PDF');read.type='button';
 pick.onchange=async()=>{const f=pick.files[0];if(!f)return;try{await idb('readwrite',s=>s.put(f,n));try{localStorage.removeItem('mf-cover|'+n)}catch(x){}cover(n,cov);openBook(n,f)}catch(e){openBook(n,f);$('msg').textContent=u('nosave')}};
-read.onclick=async()=>{try{const f=await idb('readonly',s=>s.get(n));if(f)openBook(n,f);else if(admin)pick.click()}catch(e){if(admin)pick.click()}};
-pick.hidden=true;const up=make('button','⬆ PDF');up.type='button';up.hidden=!admin;up.onclick=()=>pick.click();
+read.onclick=async()=>{try{const f=await idb('readonly',s=>s.get(n));if(f)openBook(n,f);else pick.click()}catch(e){pick.click()}};
+pick.hidden=true;const up=make('button','⬆ PDF');up.type='button';up.onclick=()=>pick.click();
 local.append(read,up,pick);card.append(local);root.append(card)}
 }
 $('books').onclick=()=>{tab='books';draw()};
