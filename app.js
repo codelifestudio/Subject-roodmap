@@ -416,3 +416,36 @@ draw();
 }
 $('langs').onclick=e=>{const l=e.target.dataset.l;if(l===undefined)return;lang=+l;try{localStorage.setItem('mf-lang',l)}catch(x){}apply()};
 apply();
+
+/* === Hammaga ko‘rinadigan kontent (content.json) === */
+const pub={};let mine={};
+try{const v=JSON.parse(localStorage.getItem('mf-mynotes'));if(v&&typeof v==='object')mine=v}catch(e){}
+S.no=Array(5).fill('Bu mavzuga ma’lumot hali qo‘shilmagan.');
+const useNote=(k,t)=>{if(typeof t==='string'&&t){pub[k]=t;FIXED[k]=Array(5).fill(t)}else{delete pub[k];delete FIXED[k]}};
+const admBtn=()=>{$('adm').hidden=!(HASH||location.hash==='#admin')};
+admBtn();window.addEventListener('hashchange',admBtn);
+fetch('content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{
+if(j){
+for(const k in j.notes||{})useNote(k,j.notes[k]);
+let draft=null;try{draft=localStorage.getItem('mf-custom')}catch(e){}
+if(!HASH||!draft)custom=cleanCustom(j.custom);
+}
+if(HASH)for(const k in mine)useNote(k,mine[k]);
+merge();apply()});
+const basePanel=panel;
+panel=function(msg){
+basePanel(msg);if(!admin)return;
+const box=$('panel');
+const sub=el('select',{},...SUB().map(value=>el('option',{value,textContent:subName(value)})));
+const top=el('select'),text=el('textarea',{rows:8,placeholder:'Tushuncha, formulalar, misol'});
+const load=()=>{text.value=pub[top.value]||''};
+const fill=()=>{top.textContent='';top.append(...total(sub.value).map(k=>el('option',{value:k,textContent:k.slice(k.indexOf(':')+1)})));load()};
+sub.onchange=fill;top.onchange=load;fill();
+const save1=el('button',{type:'button',textContent:'Ma’lumotni saqlash',onclick:()=>{
+if(!top.value)return;mine[top.value]=text.value.trim();useNote(top.value,mine[top.value]);
+try{localStorage.setItem('mf-mynotes',JSON.stringify(mine))}catch(e){}draw();save1.textContent='Saqlandi ✓'}});
+const publish=el('button',{type:'button',textContent:'⬇ content.json yuklab olish',onclick:()=>{
+const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify({custom,notes:pub},null,1)],{type:'application/json'})),download:'content.json'});a.click()}});
+box.append(el('h3',{textContent:'Mavzu ma’lumoti'}),el('div',{className:'row'},sub,top),el('div',{className:'row'},text,save1),
+el('h3',{textContent:'Hammaga ko‘rsatish'}),el('p',{textContent:'Faylni yuklab oling va GitHub’ga (app.js yoniga) yuklang.'}),el('div',{className:'row'},publish));
+};
