@@ -1,0 +1,22 @@
+{
+ "custom": {
+  "topics": [],
+  "books": [],
+  "subjects": []
+ },
+ "notes": {
+  "phys:1. Mexanikadagi asosiy tushunchalar": "Mexanik harakat: jismning boshqa jismlarga nisbatan vaziyati o‘zgarishi.\nModdiy nuqta: o‘lchamlari hisobga olinmaydigan jism.\nSanoq sistemasi: sanoq jismi + koordinata + soat.\nYo‘l s (skalyar), ko‘chish Δr (vektor).",
+  "phys:2. To‘g‘ri chiziqli tekis harakat": "Tezlik o‘zgarmas.\nv = s / t,  s = v·t\nx = x₀ + vₓ·t\n1 m/s = 3,6 km/soat\nMisol: v = 72 km/soat = 20 m/s, 10 s da s = 200 m.",
+  "phys:3. To‘g‘ri chiziqli tekis harakatni grafik ravishda tasvirlash": "x(t) grafigi: to‘g‘ri chiziq, qiyaligi tezlikka teng.\nvₓ = Δx / Δt\nvₓ(t) grafigi: gorizontal chiziq; ostidagi yuza = ko‘chish.",
+  "phys:4. Harakatning nisbiyligi": "Harakat tanlangan sanoq sistemasiga bog‘liq.\nv = v₁ + v₂ (tezliklarni qo‘shish, vektor)\nNisbiy tezlik: v₁₂ = v₁ − v₂\nQarama-qarshi: v₁ + v₂; bir tomonga: |v₁ − v₂|.",
+  "phys:5. Notekis harakat": "Teng vaqtlarda turlicha yo‘l o‘tiladi.\nO‘rtacha tezlik: v = s_umumiy / t_umumiy\nTeng yo‘llar uchun: v = 2v₁v₂ / (v₁ + v₂)\nTeng vaqtlar uchun: v = (v₁ + v₂) / 2",
+  "phys:6. Tekis o‘zgaruvchan harakat. Tezlanish. Oniy tezlik": "Tezlanish o‘zgarmas.\na = (v − v₀) / t  [m/s²]\nv = v₀ + a·t\nOniy tezlik: juda kichik vaqt oralig‘idagi tezlik.\nMisol: v₀ = 0, a = 2 m/s², t = 5 s → v = 10 m/s.",
+  "phys:7. Tekis o‘zgaruvchan harakatda ko‘chish": "s = v₀t + at²/2\ns = (v₀ + v)·t / 2\ns = (v² − v₀²) / (2a)\nn-sekunddagi yo‘l: sₙ = v₀ + a(2n − 1)/2",
+  "phys:8. Ikki jismning harakati": "Har bir jism uchun x(t) tenglamasi yoziladi.\nUchrashish sharti: x₁(t) = x₂(t)\nQarama-qarshi tekis harakat: t = d / (v₁ + v₂)\nQuvib yetish: t = d / (v₁ − v₂), v₁ > v₂",
+  "phys:9. Tekis o‘zgaruvchan harakatni grafik ravishda tasvirlash": "v(t): to‘g‘ri chiziq, qiyaligi = a.\nv(t) ostidagi yuza = ko‘chish.\na(t): gorizontal chiziq; yuzasi = Δv.\nx(t): parabola.",
+  "phys:10. Egri chiziqli harakat": "Trayektoriya egri; tezlik unga urinma bo‘ylab yo‘nalgan.\nAylana: v = 2πR / T = ωR\nω = 2π / T = 2πν",
+  "phys:11. Egri chiziqli harakatda tezlanish": "Markazga intilma: aₙ = v² / R = ω²R\nUrinma: aτ = Δv / Δt\nTo‘liq: a = √(aₙ² + aτ²)",
+  "phys:12. Aylanma harakatni uzatish": "Tasma yoki tishli uzatma: chiziqli tezliklar teng.\nω₁R₁ = ω₂R₂\nBitta o‘qdagi g‘ildiraklar: ω₁ = ω₂.\nTishlar soni: ν₁z₁ = ν₂z₂",
+  "phys:13. Aylana bo‘ylab notekis harakat": "Tezlik moduli o‘zgaradi.\nω = ω₀ + εt\nφ = ω₀t + εt²/2\naτ = εR,  a = √(aτ² + aₙ²)"
+ }
+}
