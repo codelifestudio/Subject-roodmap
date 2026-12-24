@@ -273,7 +273,8 @@ draw(saved);
 }catch(e){note.textContent=u('badpdf')}
 }
 let admin=false;
-const HASH='1b204fd14e5f8205f4f884690edd7764ed3cb953db9d181d6901dd73d408fa54';
+let HASH=null;
+try{HASH=localStorage.getItem('mf-pass')}catch(e){}
 const tidy=s=>String(s).replace(/[<>"&|\/\\]/g,' ').trim().slice(0,120);
 const cleanCustom=v=>({
 topics:(Array.isArray(v&&v.topics)?v.topics:[]).filter(x=>x&&(['alg','math','phys'].includes(x.s)||/^cs_\d+$/.test(x.s))&&typeof x.g==='string'&&typeof x.t==='string').map(x=>({s:x.s,g:x.g.replace(/[<>"&|\\]/g,' ').slice(0,200),t:tidy(x.t)})),
@@ -305,19 +306,19 @@ BOOKS.splice(0,BOOKS.length,...new Set([...baseBooks,...custom.books]));
 }
 function store(){try{localStorage.setItem('mf-custom',JSON.stringify(custom))}catch(e){}merge()}
 merge();
-
 const el=(tag,props,...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 let lastSub='alg';
-
 function panel(msg){
 let box=$('panel');if(!box){box=el('div',{id:'panel'});document.body.append(box)}
 box.textContent='';
-
 const close=el('button',{type:'button',textContent:'✕ Yopish',onclick:()=>box.remove()});
 box.append(el('div',{className:'row'},el('h2',{textContent:'Admin panel'}),close));
-if(!admin){    const pw=el('input',{type:'password',placeholder:'Parol',autocomplete:'current-password'});
+if(!admin){
+const pw=el('input',{type:'password',placeholder:HASH?'Parol':'Yangi parol yarating (kamida 8 belgi)',autocomplete:'current-password'});
 const login=async()=>{try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bilim-yoli:'+pw.value));
-if([...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')!==HASH)return panel('Parol noto‘g‘ri');
+const hex=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');
+if(!HASH){if(pw.value.length<8)return panel('Parol kamida 8 belgi bo‘lsin');HASH=hex;try{localStorage.setItem('mf-pass',hex)}catch(e){}}
+else if(hex!==HASH)return panel('Parol noto‘g‘ri');
 admin=true;panel();draw()}catch(e){panel('Bu brauzerda kirib bo‘lmadi')}};
 pw.onkeydown=e=>{if(e.key==='Enter')login()};
 box.append(el('div',{className:'row'},pw,el('button',{type:'button',textContent:'Kirish',onclick:login})),el('p',{textContent:msg||''}));return}
