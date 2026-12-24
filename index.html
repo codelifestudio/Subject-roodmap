@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematika va fizika yo‘l xaritasi</title>
+<meta name="claude:search" content="Matematika va fizika mavzulari ro‘yxati, o‘tilgan darslarni belgilab borish uchun. Katak daftar ko‘rinishidagi to-do list va o‘quv roadmap.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1></h1><div class="row" style="margin:0"><div id="langs"><button type="button" data-l="1">KAA</button><button type="button" data-l="0">UZ</button><button type="button" data-l="2">TR</button><button type="button" data-l="3">RU</button><button type="button" data-l="4">EN</button></div><button type="button" id="adm" aria-label="Admin">🔒</button><button type="button" id="th" aria-label="Dark / Light">🌙</button><button type="button" id="fx">3D</button></div></header>
+<main>
+<div class="row"><span class="pill" id="k1"></span><span class="pill" id="k2"></span><button type="button" id="exp"></button><button type="button" id="imp"></button><input type="file" id="file" accept=".json,application/json" hidden></div>
+<p id="msg" role="status"></p>
+
+<div class="tabs row"><button id="alg">Algebra</button><button id="math">Geometriya</button><button id="phys">Fizika</button><button id="st">Statistika</button><button id="books">Kitoblar</button></div>
+<div id="topics">
+<div class="row"><input id="q" type="search"><div id="filter"><button type="button" data-f="all" aria-pressed="true"></button> <button type="button" data-f="done" aria-pressed="false"></button> <button type="button" data-f="left" aria-pressed="false"></button></div></div>
+<progress id="bar" value="0" max="1" aria-label="Bajarilgan mavzular"></progress>
+<p id="stat"></p>
+<div class="row tabs" id="view"><button type="button" data-v="compact"></button><button type="button" data-v="diag"></button></div>
+<div id="list"></div><p id="none" hidden></p>
+<button id="reset">Shu fan belgilarini tozalash</button>
+</div>
+<div id="shelf" hidden></div>
+<div id="dash" hidden>
+<div class="nums" id="nums"></div>
+<form id="add"><select id="sub" aria-label="Fan"><option value="alg">Algebra</option><option value="math">Geometriya</option><option value="phys">Fizika</option></select><input id="num" type="number" min="1" max="1000" required placeholder="Nechta?" aria-label="Yechilgan hisoblar soni"><button type="button" id="go">Qo‘shish</button><button type="button" id="undo">Oxirgisini bekor qilish</button></form>
+<h3 id="h7"></h3><div class="box"><div class="week" id="week"></div><div class="key" id="key"></div></div>
+<h3 id="done"></h3><div class="rings" id="rings"></div>
+</div>
+</main>
+<div id="dock"><span class="mono" id="dpct"></span><div class="pb"><i id="dfill"></i></div><button type="button" id="jump"></button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
